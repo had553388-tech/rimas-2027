@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هدية رأس السنة 2027 إلى ريماس ✨</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script id="gift-config" type="application/json">{"recipient":"ريماس","sender":"","letter":"يا ريماس، ومع بداية سنة 2027، أتمنى لكِ عاماً يشبه روحكِ الحلوة…\nمليان راحة بال، وضحكات ما تغيب، وأحلام تتحقق وحدة ورا الثانية.\nالله يرزقكِ أيام دافية، ونجاح يفرح قلبك، ويبعد عنكِ كل تعب وضيق.\nخليكي دايماً واثقة إن القادم أجمل، وإنكِ تستاهلين كل شي حلو بهالدنيا.\nكل سنة وإنتِ بألف خير وصحة وسعادة 🤍","year":2027}</script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: "Segoe UI", "Tahoma", "Noto Sans Arabic", "Geeza Pro", "Arial", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(ellipse at 50% 0%, #2a1c52 0%, #151030 48%, #090616 100%);
+      background-attachment: fixed;
+      color: #fdf8f0;
+      overflow-x: hidden;
+    }
+
+    #gift-app {
+      --gold: #f6d38b;
+      --gold-deep: #d9a04d;
+      --gold-soft: #fff2c6;
+      --rose: #f7a8b8;
+      --rose-deep: #e27d9b;
+      --ivory: #fdf8f0;
+      --lavender: #d6cceb;
+      --glass: rgba(255, 255, 255, 0.065);
+      --glass-strong: rgba(28, 19, 56, 0.82);
+      --glass-border: rgba(246, 211, 139, 0.28);
+      min-height: 100vh;
+      position: relative;
+    }
+
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .gold-text {
+      background: linear-gradient(120deg, #fff4cf 0%, #f6d38b 35%, #f7a8b8 65%, #fff4cf 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .soft-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(246, 211, 139, 0.3);
+      color: #fdf8f0;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .soft-btn:hover {
+      background: rgba(246, 211, 139, 0.18);
+      border-color: rgba(246, 211, 139, 0.65);
+      transform: translateY(-1px);
+    }
+    .soft-btn:active {
+      transform: scale(0.97);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #f8dca0 0%, #e5ad5b 55%, #f3a6b6 100%);
+      color: #1f1438;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(246, 211, 139, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .gold-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(246, 211, 139, 0.45);
+      filter: brightness(1.04);
+    }
+    .gold-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Animated Envelope */
+    .envelope-wrap {
+      perspective: 1100px;
+      cursor: pointer;
+      animation: floatY 4.2s ease-in-out infinite;
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .envelope-box {
+      position: relative;
+      width: min(320px, 86vw);
+      height: 210px;
+      margin: 0 auto;
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #3c2668 0%, #241645 100%);
+      border: 1.5px solid rgba(246, 211, 139, 0.45);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.52), 0 0 50px rgba(246, 211, 139, 0.16);
+    }
+
+    .env-letter-peek {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 18px;
+      bottom: 22px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #fffaf0 0%, #f8ebd2 100%);
+      color: #2f1f4f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      z-index: 2;
+    }
+
+    .env-front {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .env-front::before {
+      content: "";
+      position: absolute;
+      left: -4%;
+      right: -4%;
+      bottom: -8%;
+      height: 70%;
+      background: linear-gradient(180deg, rgba(66, 42, 110, 0.98) 0%, rgba(36, 21, 68, 0.99) 100%);
+      clip-path: polygon(0 18%, 50% 62%, 100% 18%, 100% 100%, 0 100%);
+      border-top: 1px solid rgba(246, 211, 139, 0.3);
+    }
+    .env-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      border: 1.5px solid rgba(246, 211, 139, 0.48);
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.34, 1.15, 0.64, 1);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .env-flap-shape {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #523484 0%, #331e59 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 62px;
+      height: 62px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 25%, #ffe6a8 0%, #e49f4c 45%, #b56c2a 100%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 26px rgba(246, 211, 139, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2f1a06;
+      font-weight: 800;
+      font-size: 24px;
+      z-index: 5;
+      transition: opacity 0.3s ease, transform 0.35s ease;
+    }
+    .wax-seal::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 9999px;
+      border: 1.5px dashed rgba(47, 26, 6, 0.38);
+    }
+
+    .envelope-wrap.opening {
+      animation: none;
+    }
+    .envelope-wrap.opening .env-flap {
+      transform: rotateX(175deg);
+      z-index: 1;
+    }
+    .envelope-wrap.opening .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.4);
+    }
+    .envelope-wrap.opening .env-letter-peek {
+      transform: translateY(-76px) scale(1.03);
+    }
+
+    /* Stage Transitions */
+    .stage-fade-in {
+      animation: stageIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes stageIn {
+      from { opacity: 0; transform: translateY(22px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Flip Cards */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+      min-height: 162px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 162px;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .flip-front {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(246, 211, 139, 0.07) 100%);
+      border: 1px solid rgba(246, 211, 139, 0.32);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+    .flip-card:hover .flip-front {
+      border-color: rgba(246, 211, 139, 0.7);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.13) 0%, rgba(246, 211, 139, 0.12) 100%);
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, rgba(64, 38, 108, 0.92) 0%, rgba(36, 22, 66, 0.96) 100%);
+      border: 1.5px solid rgba(247, 168, 184, 0.55);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35), 0 0 24px rgba(247, 168, 184, 0.18);
+    }
+
+    /* Countdown boxes */
+    .count-box {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(246, 211, 139, 0.06) 100%);
+      border: 1px solid rgba(246, 211, 139, 0.3);
+      border-radius: 16px;
+      padding: 12px 8px;
+      min-width: 68px;
+    }
+
+    /* Ambient floating pulse */
+    .glow-ring {
+      box-shadow: 0 0 0 0 rgba(246, 211, 139, 0.45);
+      animation: pulseRing 2.8s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(246, 211, 139, 0.45); }
+      70% { box-shadow: 0 0 0 18px rgba(246, 211, 139, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(246, 211, 139, 0); }
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background: #f6d38b;
+      margin-right: 4px;
+      vertical-align: -2px;
+      animation: blink 0.9s steps(1) infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* Modal styling */
+    .modal-backdrop {
+      background: rgba(8, 5, 20, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Soft message pop */
+    .pop-in {
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #100b24; }
+    ::-webkit-scrollbar-thumb { background: rgba(246, 211, 139, 0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(246, 211, 139, 0.55); }
+
+    @media (max-width: 420px) {
+      .count-box { min-width: 62px; padding: 10px 4px; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <div id="gift-app" class="relative z-10 flex flex-col">
+    <canvas id="sky-canvas"></canvas>
+
+    <!-- Floating Decorative Top Bar (shown in main stage) -->
+    <header id="top-bar" class="hidden sticky top-0 z-30 w-full px-3 sm:px-6 pt-3 pb-2">
+      <div class="max-w-3xl mx-auto flex items-center justify-between gap-2 glass-card rounded-full px-3 py-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-300/20 text-amber-200 border border-amber-200/35 text-sm">✨</span>
+          <span id="header-badge" class="text-xs sm:text-sm font-semibold text-amber-100 truncate">هدية 2027 إلى ريماس</span>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button id="btn-fireworks" type="button" class="soft-btn rounded-full px-2.5 sm:px-3 py-1.5 text-xs font-medium flex items-center gap-1" title="إطلاق ألعاب نارية">
+            <span aria-hidden="true">🎆</span>
+            <span class="hidden sm:inline">ألعاب نارية</span>
+          </button>
+          <button id="btn-music" type="button" class="soft-btn rounded-full px-2.5 sm:px-3 py-1.5 text-xs font-medium flex items-center gap-1" title="تشغيل/إيقاف الموسيقى">
+            <span id="music-icon" aria-hidden="true">🔊</span>
+            <span id="music-label" class="hidden sm:inline">موسيقى</span>
+          </button>
+          <button id="btn-open-editor" type="button" class="soft-btn rounded-full px-2.5 sm:px-3 py-1.5 text-xs font-medium flex items-center gap-1" title="تخصيص الإهداء وتحميل نسخة للإرسال">
+            <span aria-hidden="true">✎</span>
+            <span class="hidden sm:inline">تخصيص</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- STAGE 1: Sealed Gift Envelope -->
+    <main id="stage-intro" class="relative z-10 flex-1 flex flex-col items-center justify-center px-5 py-12 text-center">
+      <div class="max-w-md w-full space-y-7">
+        <!-- Subtle Crescent & Year -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-200/30 bg-white/5 text-xs text-amber-100 tracking-wide">
+          <span>🌙</span>
+          <span>بمناسبة قدوم سنة</span>
+          <span id="intro-year" class="font-bold text-amber-200">2027</span>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-sm sm:text-base text-purple-100/85">رسالة خاصة وسعيدة بانتظارك</p>
+          <h1 class="text-3xl sm:text-5xl font-extrabold gold-text leading-tight">
+            إلى <span id="intro-name">ريماس</span>
+          </h1>
+        </div>
+
+        <!-- Interactive Envelope -->
+        <div id="envelope-trigger" class="envelope-wrap pt-4 pb-2 select-none" role="button" tabindex="0" aria-label="افتحي الهدية">
+          <div class="envelope-box">
+            <div class="env-back"></div>
+            <div class="env-letter-peek">
+              <div class="text-2xl mb-1">🤍</div>
+              <div class="font-bold text-sm" id="peek-title">كل عام وإنتِ بخير</div>
+              <div class="text-xs text-purple-900/75 mt-0.5">يا <span id="peek-name">ريماس</span> ✨</div>
+            </div>
+            <div class="env-front"></div>
+            <div class="env-flap">
+              <div class="env-flap-shape"></div>
+            </div>
+            <div class="wax-seal" id="wax-letter">ر</div>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-2">
+          <button id="btn-open-gift" type="button" class="gold-btn glow-ring rounded-full px-8 py-3.5 text-base sm:text-lg inline-flex items-center gap-2 cursor-pointer">
+            <span>افتحي هديتك</span>
+            <span aria-hidden="true">🎁</span>
+          </button>
+          <p class="text-xs text-purple-200/70">اضغطي على الظرف أو الزر لبدء الاحتفال ✨</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- STAGE 2: Full Interactive Gift Experience -->
+    <main id="stage-main" class="hidden relative z-10 flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-4 pb-16 space-y-8">
+
+      <!-- Hero Celebration Section -->
+      <section class="text-center pt-4 pb-2 space-y-5">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-300/12 border border-amber-200/35 text-xs sm:text-sm text-amber-100">
+          <span>✨</span>
+          <span>أهلاً بسنة الخير والأمل</span>
+          <span id="hero-year" class="font-bold text-amber-200">2027</span>
+          <span>✨</span>
+        </div>
+
+        <div class="space-y-2">
+          <h1 class="text-3xl sm:text-5xl font-extrabold gold-text leading-snug">
+            كل عام وإنتِ بخير<br class="sm:hidden" /> يا <span id="hero-name">ريماس</span>
+          </h1>
+          <p class="text-sm sm:text-base text-purple-100/85 max-w-xl mx-auto leading-relaxed">
+            أتمنى لكِ سنة جديدة مليانة نور وراحة بال، وأيام حلوة تشبه لطف قلبك وابتسامتك.
+          </p>
+        </div>
+
+        <!-- Live Countdown -->
+        <div id="countdown-wrap" class="max-w-md mx-auto pt-2">
+          <p id="countdown-label" class="text-xs text-amber-100/85 mb-2.5">الوقت المتبقي لبداية 2027</p>
+          <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-3" dir="ltr">
+            <div class="count-box">
+              <div id="cd-days" class="text-2xl sm:text-3xl font-extrabold tabular-nums text-amber-100">00</div>
+              <div class="text-xs text-purple-200/80 mt-0.5">يوم</div>
+            </div>
+            <div class="count-box">
+              <div id="cd-hours" class="text-2xl sm:text-3xl font-extrabold tabular-nums text-amber-100">00</div>
+              <div class="text-xs text-purple-200/80 mt-0.5">ساعة</div>
+            </div>
+            <div class="count-box">
+              <div id="cd-mins" class="text-2xl sm:text-3xl font-extrabold tabular-nums text-amber-100">00</div>
+              <div class="text-xs text-purple-200/80 mt-0.5">دقيقة</div>
+            </div>
+            <div class="count-box">
+              <div id="cd-secs" class="text-2xl sm:text-3xl font-extrabold tabular-nums text-rose-200">00</div>
+              <div class="text-xs text-purple-200/80 mt-0.5">ثانية</div>
+            </div>
+          </div>
+          <div id="countdown-done" class="hidden glass-card rounded-2xl px-5 py-3 text-sm sm:text-base font-bold text-amber-100">
+            🎉 أهلاً بسنة <span id="done-year">2027</span>! كل عام وإنتِ بألف خير يا <span id="done-name">ريماس</span> 🎉
+          </div>
+        </div>
+
+        <p class="text-xs text-purple-200/65">لمسة بأي مكان بالسما تطلق ألعاب نارية ذهبية 🎆</p>
+      </section>
+
+      <!-- Heartfelt Letter Section -->
+      <section class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute -top-12 -left-12 w-36 h-36 rounded-full bg-amber-300/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-12 -right-12 w-36 h-36 rounded-full bg-rose-300/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200/20 pb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl" aria-hidden="true">💌</span>
+              <h2 class="text-lg sm:text-xl font-bold text-amber-100">رسالة من القلب</h2>
+            </div>
+            <button id="btn-replay-letter" type="button" class="soft-btn rounded-full px-3 py-1 text-xs">
+              إعادة القراءة ↻
+            </button>
+          </div>
+
+          <div id="letter-body" class="text-base sm:text-lg leading-9 text-amber-50/95 whitespace-pre-line min-h-[150px] font-medium"></div>
+
+          <div id="sender-row" class="hidden pt-2 border-t border-amber-200/15 flex items-center justify-between text-sm text-rose-200/95">
+            <span>مع كل الأمنيات الطيبة،</span>
+            <span id="sender-name" class="font-bold text-amber-200"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Interactive Wish Flip Cards -->
+      <section class="space-y-4">
+        <div class="text-center space-y-1">
+          <h2 class="text-xl sm:text-2xl font-bold gold-text">أربع أمنيات إلك بسنة 2027</h2>
+          <p class="text-xs sm:text-sm text-purple-200/80">اضغطي على كل بطاقة حتى تنفتح وتقرين أمنيتها ✨</p>
+        </div>
+
+        <div id="wishes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Populated cleanly via JS -->
+        </div>
+      </section>
+
+      <!-- Surprise Compliment / Positive Message Jar -->
+      <section class="glass-card rounded-3xl p-6 sm:p-7 text-center space-y-4">
+        <div class="inline-flex items-center gap-2 text-xs text-rose-200 bg-rose-300/10 border border-rose-200/25 rounded-full px-3.5 py-1">
+          <span>🫧</span>
+          <span>برطمان الرسائل الحلوة</span>
+        </div>
+        <h2 class="text-lg sm:text-xl font-bold text-amber-100">اسحبي رسالة تفرّح قلبك</h2>
+
+        <div class="min-h-[84px] flex items-center justify-center rounded-2xl bg-black/20 border border-amber-200/20 px-5 py-4">
+          <p id="jar-message" class="text-sm sm:text-base text-amber-50 leading-relaxed">
+            كل ما تضغطين على الزر، تطلعلك رسالة لطيفة لبداية السنة الجديدة 🤍
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <button id="btn-draw-note" type="button" class="gold-btn rounded-full px-6 py-2.5 text-sm inline-flex items-center gap-2 cursor-pointer">
+            <span>اسحبي رسالة جديدة</span>
+            <span aria-hidden="true">✨</span>
+          </button>
+          <span id="jar-counter" class="text-xs text-purple-200/75 tabular-nums">8 رسائل</span>
+        </div>
+      </section>
+
+      <!-- Floating Sky Lantern Wish Section -->
+      <section class="glass-card rounded-3xl p-6 sm:p-7 space-y-4">
+        <div class="text-center space-y-1">
+          <div class="inline-flex items-center gap-2 text-xs text-amber-100 bg-amber-300/10 border border-amber-200/25 rounded-full px-3.5 py-1">
+            <span>🏮</span>
+            <span>فانوس الأمنيات</span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-bold text-amber-100">اكتبي أمنيتك لسنة 2027 وأطلقيها للسما</h2>
+          <p class="text-xs sm:text-sm text-purple-200/75">أمنيتك راح تصير فانوس مضيء يصعد بين النجوم وتبقى محفوظة هنانة</p>
+        </div>
+
+        <form id="lantern-form" class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="lantern-input"
+            type="text"
+            maxlength="90"
+            placeholder="مثلاً: أتمنى سنة مليانة نجاح وسفر وراحة بال…"
+            class="flex-1 min-w-0 rounded-2xl bg-black/25 border border-amber-200/30 px-4 py-3 text-sm text-amber-50 placeholder-purple-200/50 focus:outline-none focus:border-amber-300"
+          />
+          <button type="submit" class="gold-btn rounded-2xl px-6 py-3 text-sm shrink-0 cursor-pointer flex items-center justify-center gap-2">
+            <span>أطلقي الفانوس</span>
+            <span aria-hidden="true">🏮</span>
+          </button>
+        </form>
+
+        <div id="saved-wishes-wrap" class="hidden pt-2 space-y-2">
+          <p class="text-xs text-amber-100/80">أمنياتك التي أطلقتيها:</p>
+          <ul id="saved-wishes-list" class="flex flex-wrap gap-2"></ul>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="text-center pt-4 pb-6 space-y-2 text-xs text-purple-200/70">
+        <p>صُنعت هذه الهدية الإلكترونية خصيصاً إلى <span id="footer-name" class="text-amber-200 font-semibold">ريماس</span> بمناسبة رأس السنة <span id="footer-year">2027</span></p>
+        <p>كل عام وأحلامك أقرب وأيامك أجمل ✨</p>
+      </footer>
+    </main>
+
+    <!-- Customization / Share Modal -->
+    <div id="editor-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+      <div class="glass-card rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 space-y-4 bg-[#1c1338]/95 border border-amber-200/35">
+        <div class="flex items-center justify-between border-b border-amber-200/20 pb-3">
+          <h3 class="text-lg font-bold text-amber-100">تخصيص الهدية وإرسالها 🎁</h3>
+          <button id="btn-close-editor" type="button" class="soft-btn rounded-full w-8 h-8 flex items-center justify-center text-sm" aria-label="إغلاق">✕</button>
+        </div>
+
+        <div class="space-y-3.5 text-sm">
+          <div class="space-y-1.5">
+            <label for="edit-recipient" class="block text-xs text-amber-100/90">اسم المُهدى إليها</label>
+            <input id="edit-recipient" type="text" maxlength="30" class="w-full rounded-xl bg-black/30 border border-amber-200/30 px-3.5 py-2.5 text-amber-50 focus:outline-none focus:border-amber-300" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="edit-sender" class="block text-xs text-amber-100/90">اسم المرسل (اختياري)</label>
+            <input id="edit-sender" type="text" maxlength="35" placeholder="مثلاً: علي / أختك / صديقتك" class="w-full rounded-xl bg-black/30 border border-amber-200/30 px-3.5 py-2.5 text-amber-50 placeholder-purple-200/45 focus:outline-none focus:border-amber-300" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="edit-letter" class="block text-xs text-amber-100/90">نص الرسالة الرئيسية</label>
+            <textarea id="edit-letter" rows="5" class="w-full rounded-xl bg-black/30 border border-amber-200/30 px-3.5 py-2.5 text-amber-50 leading-7 focus:outline-none focus:border-amber-300 resize-y"></textarea>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <button id="btn-save-config" type="button" class="gold-btn flex-1 rounded-full py-2.5 px-4 text-sm cursor-pointer">حفظ وعرض الآن</button>
+          <button id="btn-download-html" type="button" class="soft-btn flex-1 rounded-full py-2.5 px-4 text-sm font-semibold cursor-pointer">تحميل ملف HTML للإرسال ⬇</button>
+        </div>
+
+        <p class="text-xs text-purple-200/65 text-center leading-relaxed">
+          الملف المحمّل يشتغل على أي موبايل أو متصفح بدون إنترنت، وتكدر تدزه مباشرة بالواتساب أو التليكرام.
+        </p>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#241645]/95 border border-amber-200/50 text-xs sm:text-sm text-amber-100 shadow-2xl"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- Config ----------
+      const configEl = document.getElementById('gift-config');
+      let config = { recipient: 'ريماس', sender: '', letter: '', year: 2027 };
+      try {
+        config = Object.assign(config, JSON.parse(configEl.textContent || '{}'));
+      } catch (e) {}
+
+      // Persist temporary edits per-recipient session if user modifies inside viewer
+      const STORAGE_WISHES_KEY = 'newyear_gift_wishes_' + config.year;
+
+      // ---------- Data Generators ----------
+      function getWishCards(name, year) {
+        return [
+          {
+            icon: '🤍',
+            tag: 'الأمنية الأولى',
+            title: 'راحة البال والسكينة',
+            text: `الله يرزق قلبك يا ${name} هدوء وسكينة ما تنقطع طول سنة ${year}، ويبعد عنك كل قلق، ويخلي أيامك خفيفة ودافية.`
+          },
+          {
+            icon: '🌟',
+            tag: 'الأمنية الثانية',
+            title: 'النجاح وتحقيق الأحلام',
+            text: `يارب تكون ${year} السنة اللي تشوفين بيها تعبك يتحول لإنجازات حلوة، وأحلامك اللي تأجلت تصير واقع أجمل مما تخيلتي.`
+          },
+          {
+            icon: '🌸',
+            tag: 'الأمنية الثالثة',
+            title: 'الضحكة والذكريات الحلوة',
+            text: `أتمنى لكِ لحظات تضحكين بيها من قلبك، ومفاجآت تفرحك بدون حساب، وناس طيبة تقدر وجودك وتحبلك الخير دايماً.`
+          },
+          {
+            icon: '🦋',
+            tag: 'الأمنية الرابعة',
+            title: 'بدايات أجمل وأمل دائم',
+            text: `مهما كان اللي فات، ${year} صفحة جديدة بيضة قدامك. ابديها بثقة وابتسامة، لأنكِ تستاهلين كل شي جميل بهالحياة.`
+          }
+        ];
+      }
+
+      function getJarMessages(name, year) {
+        return [
+          `يا ${name}، لا تنسين إن وجودك نفسه يضيف نور ولطف لأيام الناس اللي تحبك ✨`,
+          `بداية ${year} فرصة حلوة حتى تهتمين بنفسك وتفرحين بكل خطوة صغيرة تخطينها 🤍`,
+          `أجمل الأشياء غالباً تجي فجأة… خلي قلبك متفائل يا ${name}، الخير جاي بالطريق 🌸`,
+          `إنتِ أقوى مما تتوقعين، وكل شي صعب مرّ عليك صار اليوم درس وجمال بشخصيتك 🦋`,
+          `ابتسامتك تستاهل تنرسم على وجهك كل يوم من أيام ${year} بدون أي سبب 🌟`,
+          `لا تقارنين رحلتك بأحد، طريقك إله توقيته الحلو والمميز يا ${name} 🌙`,
+          `يارب تكون ${year} سنة جبر الخواطر، والرسائل اللي تفرحك، والأخبار السعيدة 💌`,
+          `دعوة اليوم: الله يحفظك ويسعدك ويكتبلك بكل خطوة توفيق وبركة يا ${name} 🤲`
+        ];
+      }
+
+      // ---------- DOM Refs ----------
+      const stageIntro = document.getElementById('stage-intro');
+      const stageMain = document.getElementById('stage-main');
+      const topBar = document.getElementById('top-bar');
+      const envelopeTrigger = document.getElementById('envelope-trigger');
+      const btnOpenGift = document.getElementById('btn-open-gift');
+      const letterBody = document.getElementById('letter-body');
+      const btnReplayLetter = document.getElementById('btn-replay-letter');
+      const senderRow = document.getElementById('sender-row');
+      const senderNameEl = document.getElementById('sender-name');
+      const wishesGrid = document.getElementById('wishes-grid');
+      const jarMessageEl = document.getElementById('jar-message');
+      const jarCounterEl = document.getElementById('jar-counter');
+      const btnDrawNote = document.getElementById('btn-draw-note');
+      const lanternForm = document.getElementById('lantern-form');
+      const lanternInput = document.getElementById('lantern-input');
+      const savedWishesWrap = document.getElementById('saved-wishes-wrap');
+      const savedWishesList = document.getElementById('saved-wishes-list');
+      const btnFireworks = document.getElementById('btn-fireworks');
+      const btnMusic = document.getElementById('btn-music');
+      const musicIcon = document.getElementById('music-icon');
+      const musicLabel = document.getElementById('music-label');
+      const btnOpenEditor = document.getElementById('btn-open-editor');
+      const btnCloseEditor = document.getElementById('btn-close-editor');
+      const editorModal = document.getElementById('editor-modal');
+      const editRecipient = document.getElementById('edit-recipient');
+      const editSender = document.getElementById('edit-sender');
+      const editLetter = document.getElementById('edit-letter');
+      const btnSaveConfig = document.getElementById('btn-save-config');
+      const btnDownloadHtml = document.getElementById('btn-download-html');
+      const toastEl = document.getElementById('toast');
+
+      // ---------- Toast ----------
+      let toastTimer = null;
+      function showToast(text) {
+        toastEl.textContent = text;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2600);
+      }
+
+      // ---------- Apply Config to DOM ----------
+      function getFirstLetter(name) {
+        const trimmed = (name || 'ر').trim();
+        return trimmed ? trimmed.charAt(0) : 'ر';
+      }
+
+      function applyConfig() {
+        const name = (config.recipient || 'ريماس').trim();
+        const year = Number(config.year) || 2027;
+        document.title = `هدية رأس السنة ${year} إلى ${name} ✨`;
+        document.getElementById('intro-name').textContent = name;
+        document.getElementById('peek-name').textContent = name;
+        document.getElementById('hero-name').textContent = name;
+        document.getElementById('done-name').textContent = name;
+        document.getElementById('footer-name').textContent = name;
+        document.getElementById('header-badge').textContent = `هدية ${year} إلى ${name}`;
+        document.getElementById('wax-letter').textContent = getFirstLetter(name);
+        document.getElementById('intro-year').textContent = year;
+        document.getElementById('hero-year').textContent = year;
+        document.getElementById('done-year').textContent = year;
+        document.getElementById('footer-year').textContent = year;
+        document.getElementById('countdown-label').textContent = `الوقت المتبقي لبداية ${year}`;
+
+        if (config.sender && config.sender.trim()) {
+          senderNameEl.textContent = config.sender.trim();
+          senderRow.classList.remove('hidden');
+        } else {
+          senderRow.classList.add('hidden');
+        }
+
+        renderWishCards();
+      }
+
+      // ---------- Typewriter Letter ----------
+      let typingTimer = null;
+      function playLetterTypewriter() {
+        clearTimeout(typingTimer);
+        const fullText = (config.letter || '').trim();
+        let idx = 0;
+        letterBody.textContent = '';
+        const cursor = document.createElement('span');
+        cursor.className = 'cursor-blink';
+
+        function step() {
+          if (idx <= fullText.length) {
+            letterBody.textContent = fullText.slice(0, idx);
+            letterBody.appendChild(cursor);
+            const ch = fullText[idx - 1];
+            idx++;
+            let delay = 26;
+            if (ch === '\n') delay = 240;
+            else if (ch === '،' || ch === '…' || ch === '.') delay = 140;
+            typingTimer = setTimeout(step, delay);
+          } else {
+            cursor.remove();
+          }
+        }
+        step();
+      }
+
+      // ---------- Flip Wish Cards ----------
+      function renderWishCards() {
+        const cards = getWishCards(config.recipient || 'ريماس', config.year || 2027);
+        wishesGrid.innerHTML = '';
+        cards.forEach((card) => {
+          const el = document.createElement('div');
+          el.className = 'flip-card';
+          el.setAttribute('role', 'button');
+          el.setAttribute('tabindex', '0');
+          el.setAttribute('aria-label', card.title);
+          el.innerHTML = `
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <div class="text-3xl mb-2">${card.icon}</div>
+                <span class="text-xs text-amber-200/85 mb-1">${card.tag}</span>
+                <h3 class="text-base font-bold text-amber-50">${card.title}</h3>
+                <span class="mt-2.5 text-xs text-purple-200/75 border border-amber-200/25 rounded-full px-3 py-0.5">اضغطي للفتح ✨</span>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="text-xl mb-1.5">${card.icon}</div>
+                <p class="text-sm text-amber-50 leading-7">${card.text}</p>
+              </div>
+            </div>
+          `;
+          const toggle = (ev) => {
+            el.classList.toggle('flipped');
+            const rect = el.getBoundingClientRect();
+            spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 26);
+            playChimeNote(el.classList.contains('flipped') ? 659.25 : 523.25, 0.25);
+          };
+          el.addEventListener('click', toggle);
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggle();
+            }
+          });
+          wishesGrid.appendChild(el);
+        });
+      }
+
+      // ---------- Note Jar ----------
+      let lastNoteIndex = -1;
+      let noteCount = 0;
+      btnDrawNote.addEventListener('click', () => {
+        const list = getJarMessages(config.recipient || 'ريماس', config.year || 2027);
+        let idx = Math.floor(Math.random() * list.length);
+        if (idx === lastNoteIndex) idx = (idx + 1) % list.length;
+        lastNoteIndex = idx;
+        noteCount = (noteCount % list.length) + 1;
+        jarMessageEl.classList.remove('pop-in');
+        void jarMessageEl.offsetWidth;
+        jarMessageEl.textContent = list[idx];
+        jarMessageEl.classList.add('pop-in');
+        jarCounterEl.textContent = `${idx + 1} / ${list.length}`;
+        const rect = jarMessageEl.getBoundingClientRect();
+        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+        playChimeNote(783.99, 0.28);
+      });
+
+      // ---------- Countdown ----------
+      function updateCountdown() {
+        const targetYear = Number(config.year) || 2027;
+        const target = new Date(targetYear, 0, 1, 0, 0, 0).getTime();
+        const now = Date.now();
+        const diff = target - now;
+
+        const grid = document.getElementById('countdown-grid');
+        const label = document.getElementById('countdown-label');
+        const done = document.getElementById('countdown-done');
+
+        if (diff <= 0) {
+          grid.classList.add('hidden');
+          label.classList.add('hidden');
+          done.classList.remove('hidden');
+          return;
+        }
+
+        grid.classList.remove('hidden');
+        label.classList.remove('hidden');
+        done.classList.add('hidden');
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // ---------- Sky Lanterns & Saved Wishes ----------
+      let savedWishes = [];
+      try {
+        savedWishes = JSON.parse(localStorage.getItem(STORAGE_WISHES_KEY) || '[]');
+        if (!Array.isArray(savedWishes)) savedWishes = [];
+      } catch (e) { savedWishes = []; }
+
+      function persistWishes() {
+        try {
+          localStorage.setItem(STORAGE_WISHES_KEY, JSON.stringify(savedWishes));
+        } catch (e) {}
+      }
+
+      function renderSavedWishes() {
+        savedWishesList.innerHTML = '';
+        if (!savedWishes.length) {
+          savedWishesWrap.classList.add('hidden');
+          return;
+        }
+        savedWishesWrap.classList.remove('hidden');
+        savedWishes.forEach((w, idx) => {
+          const li = document.createElement('li');
+          li.className = 'inline-flex items-center gap-2 rounded-full bg-amber-300/12 border border-amber-200/30 px-3.5 py-1.5 text-xs text-amber-100 max-w-full';
+          const span = document.createElement('span');
+          span.className = 'truncate';
+          span.textContent = `🏮 ${w}`;
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'text-amber-200/60 hover:text-rose-200 text-xs shrink-0';
+          del.setAttribute('aria-label', 'حذف الأمنية');
+          del.textContent = '✕';
+          del.addEventListener('click', () => {
+            savedWishes.splice(idx, 1);
+            persistWishes();
+            renderSavedWishes();
+          });
+          li.appendChild(span);
+          li.appendChild(del);
+          savedWishesList.appendChild(li);
+        });
+      }
+      renderSavedWishes();
+
+      lanternForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = lanternInput.value.trim();
+        if (!text) {
+          showToast('اكتبي أمنيتك الحلوة أول شي ✨');
+          return;
+        }
+        savedWishes.unshift(text);
+        if (savedWishes.length > 8) savedWishes = savedWishes.slice(0, 8);
+        persistWishes();
+        renderSavedWishes();
+        lanternInput.value = '';
+        launchLantern(text);
+        playArpeggio();
+        showToast('انطلقت أمنيتك للسماء ✨ يارب تتحقق!');
+      });
+
+      // ---------- Web Audio Gentle Music Box ----------
+      let audioCtx = null;
+      let musicEnabled = false;
+      let melodyTimer = null;
+      let melodyStep = 0;
+      const melodyFreqs = [
+        523.25, 659.25, 783.99, 659.25,
+        587.33, 739.99, 880.00, 739.99,
+        659.25, 783.99, 987.77, 783.99,
+        523.25, 659.25, 1046.50, 783.99
+      ];
+
+      function ensureAudio() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+        } catch (e) {}
+      }
+
+      function playChimeNote(freq, dur = 1.4, vol = 0.045) {
+        if (!audioCtx || !musicEnabled) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.05);
+        } catch (e) {}
+      }
+
+      function playArpeggio() {
+        if (!audioCtx || !musicEnabled) return;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          setTimeout(() => playChimeNote(f, 0.9, 0.04), i * 95);
+        });
+      }
+
+      function startMusic() {
+        ensureAudio();
+        musicEnabled = true;
+        updateMusicUI();
+        clearInterval(melodyTimer);
+        melodyTimer = setInterval(() => {
+          if (!musicEnabled) return;
+          playChimeNote(melodyFreqs[melodyStep % melodyFreqs.length], 1.7, 0.032);
+          melodyStep++;
+        }, 620);
+      }
+
+      function stopMusic() {
+        musicEnabled = false;
+        clearInterval(melodyTimer);
+        updateMusicUI();
+      }
+
+      function updateMusicUI() {
+        musicIcon.textContent = musicEnabled ? '🔊' : '🔇';
+        musicLabel.textContent = musicEnabled ? 'موسيقى' : 'صامت';
+      }
+
+      btnMusic.addEventListener('click', () => {
+        if (musicEnabled) stopMusic();
+        else {
+          startMusic();
+          showToast('تم تشغيل لحن صندوق الموسيقى ♪');
+        }
+      });
+
+      // ---------- Canvas: Stars, Fireworks, Sparkles & Lanterns ----------
+      const canvas = document.getElementById('sky-canvas');
+      const ctx = canvas.getContext('2d');
+      let W = window.innerWidth;
+      let H = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resizeCanvas() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const stars = Array.from({ length: 110 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: Math.random() * 1.55 + 0.35,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.018 + 0.008,
+        gold: Math.random() > 0.65
+      }));
+
+      const dust = Array.from({ length: 26 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 2 + 0.8,
+        vx: (Math.random() - 0.5) * 0.2,
+        vy: -Math.random() * 0.3 - 0.08,
+        alpha: Math.random() * 0.4 + 0.15
+      }));
+
+      const particles = [];
+      const lanterns = [];
+      const palettes = [
+        ['#fff2c6', '#f6d38b', '#e8a84e'],
+        ['#ffd6e0', '#f7a8b8', '#e57a9b'],
+        ['#e9d8ff', '#cbb2ff', '#f6d38b'],
+        ['#fff9e6', '#f6d38b', '#f7a8b8']
+      ];
+
+      function spawnBurst(x, y, count = 48) {
+        const pal = palettes[Math.floor(Math.random() * palettes.length)];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const speed = Math.random() * 4.2 + 1.2;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: Math.random() * 0.014 + 0.009,
+            r: Math.random() * 2.2 + 1.1,
+            color: pal[i % pal.length],
+            gravity: 0.045
+          });
+        }
+      }
+
+      function launchCelebrationVolley(times = 5) {
+        for (let i = 0; i < times; i++) {
+          setTimeout(() => {
+            const x = W * (0.18 + Math.random() * 0.64);
+            const y = H * (0.14 + Math.random() * 0.38);
+            spawnBurst(x, y, 46);
+          }, i * 270);
+        }
+      }
+
+      function launchLantern(text) {
+        lanterns.push({
+          x: W * (0.2 + Math.random() * 0.6),
+          y: H + 30,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: -0.9 - Math.random() * 0.35,
+          sway: Math.random() * Math.PI * 2,
+          scale: 0.9 + Math.random() * 0.25,
+          label: text.length > 26 ? text.slice(0, 26) + '…' : text,
+          alpha: 0.95
+        });
+      }
+
+      // Click anywhere on background for fireworks
+      window.addEventListener('click', (e) => {
+        if (stageMain.classList.contains('hidden')) return;
+        const interactive = e.target.closest('button, a, input, textarea, .flip-card, #editor-modal > div');
+        if (interactive) return;
+        spawnBurst(e.clientX, e.clientY, 44);
+        playChimeNote(587.33 + Math.random() * 400, 0.3, 0.028);
+      });
+
+      btnFireworks.addEventListener('click', () => {
+        launchCelebrationVolley(5);
+        playArpeggio();
+      });
+
+      // Gentle ambient fireworks in main stage
+      setInterval(() => {
+        if (!stageMain.classList.contains('hidden') && !document.hidden) {
+          if (Math.random() < 0.65) {
+            spawnBurst(W * (0.15 + Math.random() * 0.7), H * (0.1 + Math.random() * 0.35), 34);
+          }
+        }
+      }, 3600);
+
+      function renderSky() {
+        ctx.clearRect(0, 0, W, H);
+
+        // Twinkling stars
+        for (const s of stars) {
+          s.phase += s.speed;
+          const a = 0.25 + (Math.sin(s.phase) * 0.5 + 0.5) * 0.7;
+          ctx.beginPath();
+          ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.gold
+            ? `rgba(246, 211, 139, ${a.toFixed(2)})`
+            : `rgba(255, 250, 240, ${a.toFixed(2)})`;
+          ctx.fill();
+        }
+
+        // Floating golden dust
+        for (const d of dust) {
+          d.x += d.vx;
+          d.y += d.vy;
+          if (d.y < -10) { d.y = H + 10; d.x = Math.random() * W; }
+          if (d.x < -10) d.x = W + 10;
+          if (d.x > W + 10) d.x = -10;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(246, 211, 139, ${d.alpha})`;
+          ctx.fill();
+        }
+
+        // Sky lanterns
+        for (let i = lanterns.length - 1; i >= 0; i--) {
+          const l = lanterns[i];
+          l.sway += 0.022;
+          l.x += l.vx + Math.sin(l.sway) * 0.35;
+          l.y += l.vy;
+          if (l.y < -90) {
+            lanterns.splice(i, 1);
+            continue;
+          }
+          const glow = ctx.createRadialGradient(l.x, l.y, 4, l.x, l.y, 44 * l.scale);
+          glow.addColorStop(0, 'rgba(255, 224, 150, 0.55)');
+          glow.addColorStop(1, 'rgba(255, 180, 90, 0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(l.x, l.y, 44 * l.scale, 0, Math.PI * 2);
+          ctx.fill();
+
+          const lw = 24 * l.scale;
+          const lh = 32 * l.scale;
+          const lg = ctx.createLinearGradient(l.x, l.y - lh / 2, l.x, l.y + lh / 2);
+          lg.addColorStop(0, '#ffefb8');
+          lg.addColorStop(0.55, '#f6b352');
+          lg.addColorStop(1, '#d96f3a');
+          ctx.fillStyle = lg;
+          ctx.beginPath();
+          if (ctx.roundRect) {
+            ctx.roundRect(l.x - lw / 2, l.y - lh / 2, lw, lh, 7);
+          } else {
+            ctx.rect(l.x - lw / 2, l.y - lh / 2, lw, lh);
+          }
+          ctx.fill();
+
+          ctx.fillStyle = 'rgba(255, 245, 215, 0.92)';
+          ctx.font = '12px "Segoe UI", Tahoma, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(l.label, l.x, l.y + lh / 2 + 16);
+        }
+
+        // Fireworks & sparkles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.vx *= 0.985;
+          p.vy *= 0.985;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0.02) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = p.alpha;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        requestAnimationFrame(renderSky);
+      }
+      renderSky();
+
+      // ---------- Open Gift Transition ----------
+      let giftOpened = false;
+      function openGift() {
+        if (giftOpened) return;
+        giftOpened = true;
+        startMusic();
+        envelopeTrigger.classList.add('opening');
+        const rect = envelopeTrigger.getBoundingClientRect();
+        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 56);
+        playArpeggio();
+
+        setTimeout(() => {
+          stageIntro.classList.add('hidden');
+          topBar.classList.remove('hidden');
+          stageMain.classList.remove('hidden');
+          stageMain.classList.add('stage-fade-in');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          launchCelebrationVolley(6);
+          setTimeout(playLetterTypewriter, 350);
+          setTimeout(() => launchLantern(`سنة خير يا ${config.recipient || 'ريماس'}`), 1100);
+        }, 720);
+      }
+
+      btnOpenGift.addEventListener('click', openGift);
+      envelopeTrigger.addEventListener('click', openGift);
+      envelopeTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openGift();
+        }
+      });
+
+      btnReplayLetter.addEventListener('click', () => {
+        playLetterTypewriter();
+        playChimeNote(659.25, 0.35, 0.035);
+      });
+
+      // ---------- Customization Modal & Clean HTML Export ----------
+      btnOpenEditor.addEventListener('click', () => {
+        editRecipient.value = config.recipient || 'ريماس';
+        editSender.value = config.sender || '';
+        editLetter.value = config.letter || '';
+        editorModal.classList.remove('hidden');
+      });
+
+      function closeEditor() {
+        editorModal.classList.add('hidden');
+      }
+      btnCloseEditor.addEventListener('click', closeEditor);
+      editorModal.addEventListener('click', (e) => {
+        if (e.target === editorModal) closeEditor();
+      });
+
+      function syncEditorToConfig() {
+        config.recipient = editRecipient.value.trim() || 'ريماس';
+        config.sender = editSender.value.trim();
+        config.letter = editLetter.value.trim() || config.letter;
+        applyConfig();
+      }
+
+      btnSaveConfig.addEventListener('click', () => {
+        syncEditorToConfig();
+        closeEditor();
+        playLetterTypewriter();
+        launchCelebrationVolley(3);
+        showToast('تم تحديث الإهداء بنجاح ✨');
+      });
+
+      btnDownloadHtml.addEventListener('click', () => {
+        syncEditorToConfig();
+        const clone = document.documentElement.cloneNode(true);
+        const cloneConfig = clone.querySelector('#gift-config');
+        if (cloneConfig) {
+          cloneConfig.textContent = JSON.stringify(config).replace(/</g, '\\u003c');
+        }
+        // Reset runtime states so the recipient opens a fresh sealed envelope
+        const cIntro = clone.querySelector('#stage-intro');
+        const cMain = clone.querySelector('#stage-main');
+        const cTop = clone.querySelector('#top-bar');
+        const cEnv = clone.querySelector('#envelope-trigger');
+        const cModal = clone.querySelector('#editor-modal');
+        const cToast = clone.querySelector('#toast');
+        const cLetter = clone.querySelector('#letter-body');
+        const cWishesWrap = clone.querySelector('#saved-wishes-wrap');
+        const cWishesList = clone.querySelector('#saved-wishes-list');
+        const cJarMsg = clone.querySelector('#jar-message');
+        const cJarCnt = clone.querySelector('#jar-counter');
+        if (cIntro) cIntro.classList.remove('hidden');
+        if (cMain) { cMain.classList.add('hidden'); cMain.classList.remove('stage-fade-in'); }
+        if (cTop) cTop.classList.add('hidden');
+        if (cEnv) cEnv.classList.remove('opening');
+        if (cModal) cModal.classList.add('hidden');
+        if (cToast) cToast.classList.add('hidden');
+        if (cLetter) cLetter.textContent = '';
+        if (cWishesWrap) cWishesWrap.classList.add('hidden');
+        if (cWishesList) cWishesList.innerHTML = '';
+        if (cJarMsg) cJarMsg.textContent = 'كل ما تضغطين على الزر، تطلعلك رسالة لطيفة لبداية السنة الجديدة 🤍';
+        if (cJarCnt) cJarCnt.textContent = '8 رسائل';
+
+        const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        const safeName = (config.recipient || 'gift').replace(/[^\u0600-\u06FFa-zA-Z0-9_-]/g, '_');
+        a.download = `هدية_${safeName}_${config.year || 2027}.html`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('تم تحميل ملف الهدية الجاهز للإرسال 🎁');
+      });
+
+      // ---------- Init ----------
+      applyConfig();
+    })();
+  </script>
+</body>
+</html>
